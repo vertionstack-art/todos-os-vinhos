@@ -108,11 +108,13 @@
     var W = stage.clientWidth, H = stage.clientHeight;
     mobile = innerWidth <= 820 || innerHeight > innerWidth;
     /* reserva no topo para o cabeçalho e as abas, para nada ficar por cima da garrafa */
-    var rs = mobile ? 140 : 104, H2 = Math.max(200, H - rs);
-    u = mobile ? Math.min(W / 640, H2 / 620) : Math.min(W / 1440, H2 / 900);
+    var rs = mobile ? 128 : 150, H2 = Math.max(220, H - rs);
+    /* o conteúdo útil do quadro vai de y=98 a y=760; escalo por essa altura, não pelos 900 inteiros */
+    u = Math.min(W / (mobile ? 640 : 1440), H2 / (mobile ? 700 : 690));
     fw = 1440 * u;
     stage.style.setProperty('--u', u + 'px');
-    stage.style.setProperty('--fy', (rs / 2 + (mobile ? 8 : 0)) + 'px');
+    /* centraliza o conteúdo (centro em y=430) na área livre abaixo do topo */
+    stage.style.setProperty('--fy', (rs / 2 + 20 * u) + 'px');
     stage.classList.toggle('mob', mobile);
     var visible = Math.min(1440, W / u);
     slides.forEach(function (sl) {
