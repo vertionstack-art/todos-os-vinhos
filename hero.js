@@ -8,89 +8,35 @@
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var uid = 0;
 
-  /* ---------- peças em SVG ---------- */
-  function grapeDef(id, c) {
-    return '<radialGradient id="' + id + '" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></radialGradient>';
-  }
-  function grapes(pts, c) {
-    var id = 'g' + (uid++), s = '<defs>' + grapeDef(id, c) + '</defs>';
-    pts.forEach(function (p) {
-      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="15" fill="url(#' + id + ')"/>' +
-           '<ellipse cx="' + (p[0] - 5) + '" cy="' + (p[1] - 6) + '" rx="4.5" ry="3" fill="#fff" opacity=".32"/>';
-    });
-    return s;
-  }
-  var P = {
-    cluster: { r: 1.3, f: function (c) {
-      return '<svg viewBox="0 0 100 130"><path d="M50 2 Q54 16 50 32" stroke="#4a3a22" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-        grapes([[36, 32], [64, 32], [22, 52], [50, 52], [78, 52], [34, 72], [66, 72], [50, 92], [50, 112]].reverse(), c.grape) + '</svg>';
-    } },
-    grapes3: { r: .9, f: function (c) {
-      return '<svg viewBox="0 0 100 90"><path d="M50 4 Q52 14 50 30" stroke="#4a3a22" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-        grapes([[32, 52], [68, 52], [50, 70]], c.grape) + '</svg>';
-    } },
-    leaf: { r: 1.1, f: function (c) {
-      var id = 'l' + (uid++);
-      return '<svg viewBox="0 0 100 110"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c.leaf[0] + '"/><stop offset="1" stop-color="' + c.leaf[1] + '"/></linearGradient></defs>' +
-        '<path d="M50 4C86 30 92 74 50 108C8 74 14 30 50 4Z" fill="url(#' + id + ')"/>' +
-        '<path d="M50 12V104M50 40L28 28M50 40L72 28M50 62L24 50M50 62L76 50M50 82L30 72M50 82L70 72" stroke="rgba(0,0,0,.28)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
-    } },
-    cork: { r: 1.83, f: function () {
-      var id = 'c' + (uid++);
-      return '<svg viewBox="0 0 60 110"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9b6d41"/><stop offset=".45" stop-color="#e0bb86"/><stop offset="1" stop-color="#a47547"/></linearGradient></defs>' +
-        '<rect x="6" y="4" width="48" height="102" rx="9" fill="url(#' + id + ')"/>' +
-        '<g stroke="#7a5230" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M16 22h8M34 36h10M18 54h7M36 70h9M20 88h8"/></g></svg>';
-    } },
-    glass: { r: 2, f: function (c) {
-      return '<svg viewBox="0 0 80 160"><path d="M10 6H70C70 54 56 84 40 84C24 84 10 54 10 6Z" fill="rgba(255,255,255,.07)" stroke="#f4d9cf" stroke-width="2"/>' +
-        '<path d="M12.500 32H67.500C66 64 54 80 40 80C26 80 14 64 12.500 32Z" fill="' + c.liquid + '"/>' +
-        '<path d="M40 84V142" stroke="#f4d9cf" stroke-width="2.4"/><path d="M22 148Q40 140 58 148" stroke="#f4d9cf" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
-        '<path d="M18 12C18 40 24 62 32 72" stroke="#fff" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round"/></svg>';
-    } }
-  };
-
-  function bottle(g) {
-    var id = 'b' + (uid++);
-    return '<svg viewBox="0 0 120 400"><defs>' +
-      '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + g[0] + '"/><stop offset=".3" stop-color="' + g[1] + '"/><stop offset=".42" stop-color="' + g[2] + '"/><stop offset=".75" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[0] + '"/></linearGradient>' +
-      '<linearGradient id="' + id + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f4a55"/><stop offset=".4" stop-color="#f8dccf"/><stop offset="1" stop-color="#b4666f"/></linearGradient></defs>' +
-      '<path d="M46 0H74V128C74 158 104 168 104 205V380Q104 398 86 398H34Q16 398 16 380V205C16 168 46 158 46 128Z" fill="url(#' + id + ')"/>' +
-      '<rect x="44" y="0" width="32" height="58" rx="3" fill="url(#' + id + 'm)"/><rect x="43" y="52" width="34" height="6" rx="2" fill="url(#' + id + 'm)"/>' +
-      '<rect x="20" y="236" width="80" height="94" rx="2" fill="#f1e4d3"/>' +
-      '<path d="M52 250h16c0 8-3 13-8 13s-8-5-8-13zM60 263v10M55 273h10" fill="none" stroke="#7a3a45" stroke-width="1.4" stroke-linecap="round"/>' +
-      '<text x="60" y="291" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8.500" letter-spacing="1.800" fill="#2a0b14">TODOS OS</text>' +
-      '<text x="60" y="309" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" font-weight="600" fill="#2a0b14">VINHOS</text>' +
-      '<path d="M26 322H94" stroke="#b4666f" stroke-width="1"/>' +
-      '<rect x="27" y="190" width="6" height="190" rx="3" fill="#fff" opacity=".2"/></svg>';
-  }
+  /* ---------- imagens reais (img/hero) ---------- */
+  var IMG = 'img/hero/';
 
   /* ---------- os três estilos ---------- */
   var SL = [
-    { id: 'tinto', word: 'Tinto', name: 'Tinto', bg: '#2a0b14',
-      c: { grape: ['#9a4778', '#2c0b22'], leaf: ['#6f9a4f', '#2c5230'], liquid: '#6e1328' },
-      glass: ['#0b0f09', '#1f2a1b', '#46583d'],
-      fruit: [['cluster', 383, 178, 112, -8, 0], ['leaf', 960, 232, 118, 18, 1], ['grapes3', 295, 478, 125, -10, 0], ['cork', 1252, 455, 60, 25, 0], ['cluster', 968, 590, 108, 22, 1]],
-      corner: [['cluster', -15, 590, 255, 0, 0], ['leaf', 1282, 40, 200, 20, 0]] },
-    { id: 'rose', word: 'Rosé', name: 'Rosé', bg: '#5a222d',
-      c: { grape: ['#f6c2c9', '#b9566c'], leaf: ['#9cbb72', '#4d7a45'], liquid: '#e9a0a6' },
-      glass: ['#b97a7c', '#e8b4b0', '#fbe4de'],
-      fruit: [['leaf', 383, 170, 116, -20, 0], ['cluster', 962, 226, 108, 14, 0], ['glass', 300, 452, 74, -8, 0], ['grapes3', 1245, 460, 130, 16, 0], ['cork', 975, 600, 56, -20, 1]],
-      corner: [['cluster', -10, 580, 255, 0, 0], ['glass', 1290, 30, 120, 12, 0]] },
-    { id: 'branco', word: 'Branco', name: 'Branco', bg: '#3a3720',
-      c: { grape: ['#eaf2a6', '#8fa63a'], leaf: ['#b4d065', '#5f8a30'], liquid: '#ecdd8e' },
-      glass: ['#6c7d45', '#a9bb74', '#e2eab0'],
-      fruit: [['cluster', 383, 175, 110, 8, 0], ['leaf', 960, 232, 116, -14, 1], ['cork', 318, 470, 58, 18, 0], ['glass', 1242, 440, 76, 14, 0], ['grapes3', 962, 580, 128, -14, 0]],
-      corner: [['leaf', -5, 575, 250, -20, 0], ['cluster', 1285, 30, 195, 12, 0]] }
+    { id: 'tinto', word: 'Tinto', bg: '#2a0b14',
+      bottle: 'garrafa-tinto', label: [.0182, .562, .9818, .8733], ink: '#2a0b14',
+      img: { cluster: 'cacho-tinto', grapes3: 'uvas3-tinto', leaf: 'folha-tinto', cork: 'rolha', glass: 'taca-rose' },
+      fruit: [['cluster', 383, 170, 88, -8, 0], ['leaf', 960, 232, 118, 18, 1], ['grapes3', 295, 478, 125, -10, 0], ['cork', 1252, 440, 58, 25, 0], ['cluster', 968, 570, 84, 22, 1]],
+      corner: [['cluster', -10, 520, 190, 0, 0], ['leaf', 1282, 40, 200, 20, 0]] },
+    { id: 'rose', word: 'Rosé', bg: '#5a222d',
+      bottle: 'garrafa-rose', label: [.0234, .6707, .9714, .916], ink: '#5a222d',
+      img: { cluster: 'cacho-rose', grapes3: 'uvas3-rose', leaf: 'folha-rose', cork: 'rolha', glass: 'taca-rose' },
+      fruit: [['leaf', 383, 170, 116, -20, 0], ['cluster', 962, 216, 84, 14, 0], ['glass', 300, 430, 72, -8, 0], ['grapes3', 1245, 460, 130, 16, 0], ['cork', 975, 590, 54, -20, 1]],
+      corner: [['cluster', -10, 520, 190, 0, 0], ['glass', 1290, 30, 100, 12, 0]] },
+    { id: 'branco', word: 'Branco', bg: '#3a3720',
+      bottle: 'garrafa-branco', label: [.0325, .6647, .9625, .924], ink: '#3a3720',
+      img: { cluster: 'cacho-branco', grapes3: 'uvas3-branco', leaf: 'folha-branco', cork: 'rolha', glass: 'taca-branco' },
+      fruit: [['cluster', 383, 165, 86, 8, 0], ['leaf', 960, 232, 116, -14, 1], ['cork', 318, 460, 56, 18, 0], ['glass', 1242, 420, 74, 14, 0], ['grapes3', 962, 580, 128, -14, 0]],
+      corner: [['leaf', -5, 575, 250, -20, 0], ['cluster', 1290, 30, 160, 12, 0]] }
   ];
   var FACT = { word: .40, shadow: .30, bottle: .15, fruit: .55, corner: .75 };
   var LAYERS = ['word', 'shadow', 'bottle', 'fruit', 'corner'];
   var SHADOWS = [[345, 650, 170, 24], [720, 736, 240, 28], [1318, 638, 160, 22], [1045, 760, 150, 22]];
 
-  function piece(d, c, bob) {
-    var p = P[d[0]], w = d[3];
+  function piece(d, sl, bob) {
     var o = document.createElement('div');
     o.className = 'piece';
-    o.style.cssText = 'left:calc(' + d[1] + '*var(--u));top:calc(' + d[2] + '*var(--u));width:calc(' + w + '*var(--u));' + (d[5] ? 'transform:scaleX(-1);' : '');
+    o.style.cssText = 'left:calc(' + d[1] + '*var(--u));top:calc(' + d[2] + '*var(--u));width:calc(' + d[3] + '*var(--u));' + (d[5] ? 'transform:scaleX(-1);' : '');
     var i = document.createElement('i');
     i.style.setProperty('--r', d[4] + 'deg');
     if (bob && !still) {
@@ -98,7 +44,11 @@
     } else {
       i.style.transform = 'rotate(' + d[4] + 'deg)';
     }
-    i.innerHTML = p.f(c);
+    var im = document.createElement('img');
+    im.src = IMG + sl.img[d[0]] + '.webp';
+    im.alt = '';
+    im.decoding = 'async';
+    i.appendChild(im);
     o.appendChild(i);
     return o;
   }
@@ -129,11 +79,19 @@
     });
     var b = document.createElement('div');
     b.className = 'bottle';
-    b.style.cssText = 'left:calc(625*var(--u));top:calc(98*var(--u));width:calc(190*var(--u))';
-    b.innerHTML = bottle(s.glass);
+    b.style.cssText = 'left:calc(634*var(--u));bottom:calc(165*var(--u));width:calc(172*var(--u))';
+    var bi = document.createElement('img');
+    bi.src = IMG + s.bottle + '.webp';
+    bi.alt = '';
+    b.appendChild(bi);
+    var lb = document.createElement('div');
+    lb.className = 'lab';
+    lb.style.cssText = 'left:' + (s.label[0] * 100) + '%;top:' + (s.label[1] * 100) + '%;width:' + ((s.label[2] - s.label[0]) * 100) + '%;height:' + ((s.label[3] - s.label[1]) * 100) + '%;color:' + s.ink;
+    lb.innerHTML = '<small>Todos os</small><b>Vinhos</b>';
+    b.appendChild(lb);
     L.bottle.appendChild(b);
-    s.fruit.forEach(function (d) { L.fruit.appendChild(piece(d, s.c, true)); });
-    s.corner.forEach(function (d) { L.corner.appendChild(piece(d, s.c, false)); });
+    s.fruit.forEach(function (d) { L.fruit.appendChild(piece(d, s, true)); });
+    s.corner.forEach(function (d) { L.corner.appendChild(piece(d, s, false)); });
     sec.appendChild(fr);
     stage.insertBefore(sec, stage.querySelector('.stage-glow'));
     return { sec: sec, fr: fr, L: L, word: w, s: s };

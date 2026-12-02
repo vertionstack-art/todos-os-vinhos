@@ -121,10 +121,13 @@ h2 em{font-style:italic;font-weight:300;color:var(--rose3)}
   background:linear-gradient(100deg,#b4666f 0%,#f2c7b8 30%,#fbe6dc 50%,#d99a8c 72%,#a65a65 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding:0 .04em .1em}
 .shd{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
 .bottle{position:absolute}
-.bottle svg{display:block;width:100%;height:auto}
+.bottle img{display:block;width:100%;height:auto}
+.bottle .lab{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);line-height:1;pointer-events:none}
+.bottle .lab small{font-size:calc(9*var(--u));letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:calc(3*var(--u))}
+.bottle .lab b{font-size:calc(24*var(--u));font-weight:600;letter-spacing:.02em}
 .piece{position:absolute}
 .piece i{display:block}
-.piece svg{display:block;width:100%;height:auto;overflow:visible}
+.piece img{display:block;width:100%;height:auto}
 .corner .piece{filter:blur(calc(9*var(--u)))}
 .stage.mob .corner{display:none}
 @keyframes bob{from{transform:translateY(calc(-7*var(--u))) rotate(calc(var(--r) - 3deg))}to{transform:translateY(calc(7*var(--u))) rotate(calc(var(--r) + 3deg))}}
@@ -283,3 +286,5 @@ address svg{color:var(--rose3);margin-top:4px}
   .js .reveal{opacity:1;transform:none}
   .hero-line path{stroke-dashoffset:0}
 }
+
+.stage.mob .bottle{transform:scale(.88);transform-origin:50% 100%}
